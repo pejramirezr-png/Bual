@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tati Hairdresser - Cabello y Estilo</title>
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faedcd;
+            --text: #333;
+            --accent: #bc6c25;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            background-color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to bottom, #fefae0, #fff);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            margin-bottom: 15px;
+        }
+
+        h1 { margin: 0; color: var(--accent); }
+        p.bio { max-width: 600px; margin: 10px auto; color: #666; }
+
+        .instagram-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .portfolio {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .portfolio h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .gallery img:hover { transform: scale(1.02); }
+
+        .booking-section {
+            background-color: var(--secondary);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .booking-section h2 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .booking-section p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: var(--accent);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover { background-color: #a45a1c; }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #777;
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PERFIL -->
+    <header>
+        <!-- FOTO DE PERFIL - Cambia la URL por la foto real -->
+        <img src="https://instagram.com/tati.hairdresser?igsh=MXFkOGdxcnhzdW1uZg==" alt="Tati Hairdresser" class="profile-img" onerror="this.src='https://via.placeholder.com/150'">
+        <h1>Tati Hairdresser</h1>
+        <p class="bio">Especialista en coloración, cortes y peinados. Transformando tu look con las últimas tendencias.</p>
+        <a href="https://instagram.com/tati.hairdresser" target="_blank" class="instagram-link">📸 @tati.hairdresser</a>
+    </header>
+
+    <!-- PORTAFOLIO -->
+    <section class="portfolio">
+        <h2>✨ Mis Trabajos</h2>
+        <div class="gallery">
+            <!-- CAMBIA ESTAS URLs por las fotos reales del trabajo de Tati -->
+            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400" alt="Peinado 1">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400" alt="Peinado 2">
+            <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=400" alt="Peinado 3">
+            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400" alt="Peinado 4">
+        </div>
+    </section>
+
+    <!-- AGENDA -->
+    <section class="booking-section" id="agenda">
+        <h2>📅 Agenda tu Cita</h2>
+        <p>Selecciona el servicio y la fecha. Te confirmaré por WhatsApp.</p>
+        
+        <form id="bookingForm">
+            <input type="text" id="name" placeholder="Tu Nombre" required>
+            <input type="tel" id="phone" placeholder="Tu WhatsApp (Ej: +54911...)" required>
+            
+            <select id="service" required>
+                <option value="" disabled selected>Selecciona un Servicio</option>
+                <option value="Corte">✂️ Corte de Cabello</option>
+                <option value="Coloración">🎨 Coloración Completa</option>
+                <option value="Mechas">✨ Mechas/Balayage</option>
+                <option value="Peinado">💃 Peinado para Evento</option>
+                <option value="Tratamiento">💆 Tratamiento Capilar</option>
+            </select>
+
+            <input type="date" id="date" required>
+            <input type="time" id="time" required>
+
+            <button type="submit">📱 Agendar por WhatsApp</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Tati Hairdresser. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // ================= CAMBIA ESTE NÚMERO POR EL VERDADERO DE TATI =================
+        // Formato: Código de país + número (sin el +)
+        // Ejemplo para Argentina: 5491134567890
+        // Ejemplo para México: 5215512345678
+        const NUMERO_WHATSAPP_TIENDA = "TU_NUMERO_AQUI"; 
+        // ============================================================================
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('name').value;
+            const servicio = document.getElementById('service').value;
+            const telefono = document.getElementById('phone').value;
+            const fecha = document.getElementById('date').value;
+            const hora = document.getElementById('time').value;
+
+            // Convertir fecha a formato legible
+            const fechaObj = new Date(fecha);
+            const fechaFormateada = fechaObj.toLocaleDateString('es-ES', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+
+            // Crear mensaje
+            const mensaje = `*Hola Tati! 👋*%0A%0AMe llamo *${nombre}*.%0A%0AMi WhatsApp: ${telefono}%0A%0ADeseo agendar:%0A*Servicio:* ${servicio}%0A*Fecha:* ${fechaFormateada}%0A*Hora:* ${hora}%0A%0A¿Está disponible?`;
+
+            // Abrir WhatsApp
+            const urlWhatsApp = `https://wa.me/${NUMERO_WHATSAPP_TIENDA}?text=${mensaje}`;
+            window.open(urlWhatsApp, '_blank');
+        });
+    </script>
+
+</body>
+</html>
